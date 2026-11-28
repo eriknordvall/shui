@@ -5,10 +5,12 @@
 import { randomUUID } from "node:crypto";
 import { createError } from "@middy/util";
 import {
-  getAllPosts,
-  getPostsByUsername,
-  getPostById,
   createPost,
+  deletePost,
+  getAllPosts,
+  getPostById,
+  getPostsByUsername,
+  updatePost,
 } from "../repositories/posts.mjs";
 
 /**
@@ -25,6 +27,19 @@ const toPost = (item) => ({
   createdAt: item.createdAt,
   updatedAt: item.updatedAt,
 });
+
+/**
+ * Throws 403 unless the user owns the post.
+ * The only place that decides who may change a post.
+ * @param item a post item from DynamoDB
+ * @param username from the verified JWT
+ * @throws 403 if the user is not the owner
+ */
+const assertOwner = (item, username) => {
+  if (item.username !== username) {
+    throw createError(403, "You can only change your own posts");
+  }
+};
 
 /**
  * Lists posts, newest first.
@@ -73,4 +88,43 @@ export const addPost = async (username, title, content) => {
   };
   await createPost(item);
   return toPost(item);
+};
+
+/**
+ * Updates the title and content of a post.
+ * Order: 404 if the post does not exist → 403 if the user is not the owner → update.
+ * @param id the post id
+ * @param username from the verified JWT
+ * @param title the validated title
+ * @param content the validated content
+ * @returns the updated post
+ */
+export const editPost = async (id, username, title, content) => {
+  const item = await getPostById(id);
+  if (!item) {
+    throw createError(404, "Post not found");
+  }
+  assertOwner(item, username);
+  const updated = await updatePost(
+    id,
+    title,
+    content,
+    new Date().toISOString(),
+  );
+  return toPost(updated);
+};
+
+/**
+ * Deletes a post.
+ * Order: 404 if the post does not exist → 403 if the user is not the owner → delete.
+ * @param id the post id
+ * @param username from the verified JWT
+ */
+export const removePost = async (id, username) => {
+  const item = await getPostById(id);
+  if (!item) {
+    throw createError(404, "Post not found");
+  }
+  assertOwner(item, username);
+  await deletePost(id);
 };
