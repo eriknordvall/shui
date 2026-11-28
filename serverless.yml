@@ -74,6 +74,12 @@ functions:
       - httpApi:
           path: /posts/{postId}/comments
           method: GET
+  createComment:
+    handler: functions/comments/createComment/index.handler
+    events:
+      - httpApi:
+          path: /posts/{postId}/comments
+          method: POST
 
 resources:
   Resources:
