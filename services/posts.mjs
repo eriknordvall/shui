@@ -12,6 +12,7 @@ import {
   getPostsByUsername,
   updatePost,
 } from "../repositories/posts.mjs";
+import { deleteCommentsByPost } from "../repositories/comments.mjs";
 import { generateGuestName } from "../utils/guestName.mjs";
 
 /**
@@ -118,8 +119,10 @@ export const editPost = async (id, username, title, content) => {
 };
 
 /**
- * Deletes a post.
- * Order: 404 if the post does not exist → 403 if the user is not the owner → delete.
+ * Deletes a post and all its comments.
+ * Order: 404 if the post does not exist → 403 if the user is not the owner
+ * → delete the comments → delete the post.
+ * Comments go first, so a failure never leaves comments without a post.
  * @param id the post id
  * @param username from the verified JWT
  */
@@ -129,5 +132,6 @@ export const removePost = async (id, username) => {
     throw createError(404, "Post not found");
   }
   assertOwner(item, username);
+  await deleteCommentsByPost(id);
   await deletePost(id);
 };
