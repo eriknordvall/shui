@@ -33,5 +33,4 @@ export const createUser = async (user) => {
   });
 
   await db.send(command);
-  return user;
 };
