@@ -2,7 +2,7 @@
  * DynamoDB calls for the shui-posts table.
  * The only file that reads or writes posts.
  */
-import { GetCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
+import { GetCommand, QueryCommand, PutCommand } from "@aws-sdk/lib-dynamodb";
 import { db, TABLES } from "../utils/db.mjs";
 
 /**
@@ -53,4 +53,17 @@ export const getPostById = async (id) => {
 
   const result = await db.send(command);
   return result.Item;
+};
+
+/**
+ * Saves a new post.
+ * @param post the full post item, including entity "POST"
+ */
+export const createPost = async (post) => {
+  const command = new PutCommand({
+    TableName: TABLES.posts,
+    Item: post,
+  });
+
+  await db.send(command);
 };
