@@ -12,6 +12,7 @@ import {
   getPostsByUsername,
   updatePost,
 } from "../repositories/posts.mjs";
+import { generateGuestName } from "../utils/guestName.mjs";
 
 /**
  * Builds a post in the API's field order and drops internal fields (entity).
@@ -31,12 +32,13 @@ const toPost = (item) => ({
 /**
  * Throws 403 unless the user owns the post.
  * The only place that decides who may change a post.
+ * Guest posts can never be changed, even by a registered user with the same name.
  * @param item a post item from DynamoDB
  * @param username from the verified JWT
- * @throws 403 if the user is not the owner
+ * @throws 403 if the user is not the owner, or if it is a guest post
  */
 const assertOwner = (item, username) => {
-  if (item.username !== username) {
+  if (item.username !== username || item.isGuest) {
     throw createError(403, "You can only change your own posts");
   }
 };
@@ -68,20 +70,21 @@ export const getPost = async (id) => {
 };
 
 /**
- * Creates a post for a logged-in user.
- * @param username from the verified JWT (never from the body)
+ * Creates a post. Without a username it becomes a guest post with a random name.
+ * @param username from the verified JWT, or undefined for a guest
  * @param title the validated title
  * @param content the validated content
  * @returns the new post
  */
 export const addPost = async (username, title, content) => {
   const now = new Date().toISOString();
+  const isGuest = !username;
   const item = {
     id: randomUUID(),
-    username,
-    isGuest: false,
-    title: title,
-    content: content,
+    username: username || generateGuestName(),
+    isGuest,
+    title,
+    content,
     createdAt: now,
     updatedAt: now,
     entity: "POST",
