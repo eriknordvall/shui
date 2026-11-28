@@ -2,11 +2,13 @@
  * Business logic for posts.
  * Every post leaves this file through toPost, so the internal entity field never reaches the client.
  */
+import { randomUUID } from "node:crypto";
 import { createError } from "@middy/util";
 import {
   getAllPosts,
   getPostsByUsername,
   getPostById,
+  createPost,
 } from "../repositories/posts.mjs";
 
 /**
@@ -47,5 +49,27 @@ export const getPost = async (id) => {
   if (!item) {
     throw createError(404, "Post not found");
   }
+  return toPost(item);
+};
+
+/**
+ * Creates a post for a logged-in user.
+ * @param username from the verified JWT (never from the body)
+ * @param data { title, content } from the validated body
+ * @returns the new post
+ */
+export const addPost = async (username, data) => {
+  const now = new Date().toISOString();
+  const item = {
+    id: randomUUID(),
+    username,
+    isGuest: false,
+    title: data.title,
+    content: data.content,
+    createdAt: now,
+    updatedAt: now,
+    entity: "POST",
+  };
+  await createPost(item);
   return toPost(item);
 };
