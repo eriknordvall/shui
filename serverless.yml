@@ -67,6 +67,20 @@ functions:
           path: /posts/{postId}
           method: DELETE
 
+  # Comment functions
+  getComments:
+    handler: functions/comments/getComments/index.handler
+    events:
+      - httpApi:
+          path: /posts/{postId}/comments
+          method: GET
+  createComment:
+    handler: functions/comments/createComment/index.handler
+    events:
+      - httpApi:
+          path: /posts/{postId}/comments
+          method: POST
+
 resources:
   Resources:
     UsersTable:
