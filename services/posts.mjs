@@ -55,17 +55,18 @@ export const getPost = async (id) => {
 /**
  * Creates a post for a logged-in user.
  * @param username from the verified JWT (never from the body)
- * @param data { title, content } from the validated body
+ * @param title the validated title
+ * @param content the validated content
  * @returns the new post
  */
-export const addPost = async (username, data) => {
+export const addPost = async (username, title, content) => {
   const now = new Date().toISOString();
   const item = {
     id: randomUUID(),
     username,
     isGuest: false,
-    title: data.title,
-    content: data.content,
+    title: title,
+    content: content,
     createdAt: now,
     updatedAt: now,
     entity: "POST",

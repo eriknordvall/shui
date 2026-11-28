@@ -48,6 +48,12 @@ functions:
       - httpApi:
           path: /posts/{postId}
           method: GET
+  createPost:
+    handler: functions/posts/createPost/index.handler
+    events:
+      - httpApi:
+          path: /posts
+          method: POST
 
 resources:
   Resources:
