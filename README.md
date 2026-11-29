@@ -177,6 +177,10 @@ The Insomnia collection is in `insomnia/shui-collection.yaml`. It tests every en
 
 The login request saves the token and the POST requests save the new ids, so you never copy them by hand.
 
+Users and guest posts can't be deleted through the API, so every run leaves two `tester` users and one guest post in the database.
+
+The last folder, **7 Clean up**, deletes the post the run created and checks that its comments are gone too.
+
 ## Glossary
 
 | Word              | Meaning                                                                                                                                                                   |
