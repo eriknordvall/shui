@@ -1,0 +1,1451 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Shui API
+meta:
+  id: wrk_3ea82008b57241f5b2addc49d7d8c5a2
+  created: 1795967444282
+  modified: 1795967444282
+  description: ""
+collection:
+  - name: 4 Business rules
+    meta:
+      id: fld_1d9b9c7dec6443ebb7405ff599ad7980
+      created: 1795967232541
+      modified: 1795967713721
+      sortKey: 5
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 4.5 PUT post invalid token
+        meta:
+          id: req_71aaf4f6004d43e196d35a25feefaddf
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 5
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Uppdaterad rubrik",
+              "content": "Detta är mitt uppdaterade inlägg."
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: abc
+        scripts:
+          afterResponse: >-
+            insomnia.test("401 Unauthorized", () => {
+              insomnia.expect(insomnia.response.code).to.eql(401);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Invalid or expired token");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}/comments"
+        name: 4.4 POST comment without token
+        meta:
+          id: req_73be5c88913a427480f74793ebc03a8c
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 4
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content": "Hej"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("401 Unauthorized", () => {
+              insomnia.expect(insomnia.response.code).to.eql(401);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Missing token");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.guest_post_id }}"
+        name: 4.9 DELETE guest post
+        meta:
+          id: req_87aef2e2608b42f69e102449734c4c0a
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 9
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("403 Forbidden", () => {
+              insomnia.expect(insomnia.response.code).to.eql(403);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("You can only change your own posts");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: 4.3 POST login unknown user
+        meta:
+          id: req_98b868341f054834a3f9e8665e0916dc
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "nobody-here",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("401 Unauthorized", () => {
+              insomnia.expect(insomnia.response.code).to.eql(401);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Invalid username or password");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts"
+        name: 4.6 POST post invalid token
+        meta:
+          id: req_9ab711432bbc457dae7a0bc9cd3588ad
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 6
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Mitt första inlägg",
+              "content": "Hej på er allihop!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: abc
+        scripts:
+          afterResponse: >-
+            insomnia.test("401 Unauthorized", () => {
+              insomnia.expect(insomnia.response.code).to.eql(401);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Invalid or expired token");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 4.8 DELETE post as B
+        meta:
+          id: req_d3238b92163941078c3c06ed655ad0dd
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 8
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token_b }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("403 Forbidden", () => {
+              insomnia.expect(insomnia.response.code).to.eql(403);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("You can only change your own posts");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 4.7 PUT post as B
+        meta:
+          id: req_dad26c6b40054a29bd7b707baa9585c8
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 7
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Uppdaterad rubrik",
+              "content": "Detta är mitt uppdaterade inlägg."
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_b }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("403 Forbidden", () => {
+              insomnia.expect(insomnia.response.code).to.eql(403);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("You can only change your own posts");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: 4.2 POST login wrong password
+        meta:
+          id: req_f7226a792bef4747b7f407560b3fecf8
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "{{ _.username_a }}",
+              "password": "Wrong123!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("401 Unauthorized", () => {
+              insomnia.expect(insomnia.response.code).to.eql(401);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Invalid username or password");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/register"
+        name: 4.1 POST register A again
+        meta:
+          id: req_ffa4f9d0460c4383b742575f6867744e
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "{{ _.username_a }}",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("409 Conflict", () => {
+              insomnia.expect(insomnia.response.code).to.eql(409);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Username is already taken");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 3 Comments
+    meta:
+      id: fld_24156a96e28d4e5ca4ffaf875a88ba09
+      created: 1795967232541
+      modified: 1795967712678
+      sortKey: 4
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}/comments"
+        name: 3.2 POST comment A
+        meta:
+          id: req_952ce2d2da1c412499b2b74f458633bc
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content": "Tack!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: |-
+            insomnia.test("201 Created", () => {
+              insomnia.expect(insomnia.response.code).to.eql(201);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}/comments"
+        name: 3.3 GET comments
+        meta:
+          id: req_c2b61d91c6ad4be09dc174a810269ca1
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+
+            insomnia.test("Two comments, oldest first", () => {
+              const comments = insomnia.response.json();
+              insomnia.expect(comments.length).to.eql(2);
+              insomnia.expect(comments[0].createdAt <= comments[1].createdAt).to.eql(true);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}/comments"
+        name: 3.1 POST comment B
+        meta:
+          id: req_d4a40d11e9844682962b3970262b1b45
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content": "Vilket bra inlägg!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_b }}"
+        scripts:
+          afterResponse: |-
+            insomnia.test("201 Created", () => {
+              insomnia.expect(insomnia.response.code).to.eql(201);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 7 Clean up
+    meta:
+      id: fld_2aa7206f87b149b59d494ac4ade08d05
+      created: 1795967232541
+      modified: 1795967714749
+      sortKey: 8
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}/comments"
+        name: 7.3 GET comments of deleted post
+        meta:
+          id: req_54b6cf9c68834459801f1a5beb93fe62
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 7.2 GET deleted post
+        meta:
+          id: req_603ffb1d3d9842a7b69af9e977ead7b4
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 7.1 DELETE post
+        meta:
+          id: req_aab5901aafcd4b0594377e77438b4dd1
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: |-
+            insomnia.test("204 No Content", () => {
+              insomnia.expect(insomnia.response.code).to.eql(204);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 1 Auth
+    meta:
+      id: fld_48ebc63c43954177938744f5a8a35dd6
+      created: 1795967232541
+      modified: 1795967711577
+      sortKey: 2
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/auth/register"
+        name: 1.1 POST register A
+        meta:
+          id: req_10d416b50eb9428a95400c3723a6e4dd
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "{{ _.username_a }}",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          preRequest: >-
+            const suffix = String(Math.floor(Math.random() *
+            100000)).padStart(5, "0");
+
+            insomnia.environment.set("username_a", "tester" + suffix);
+          afterResponse: >-
+            insomnia.test("201 Created", () => {
+              insomnia.expect(insomnia.response.code).to.eql(201);
+            });
+
+            insomnia.test("Returns the username", () => {
+              insomnia.expect(insomnia.response.json().username).to.eql(insomnia.environment.get("username_a"));
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: 1.3 POST login A
+        meta:
+          id: req_19eccd9d313b42fab1d99c89a81f2c4d
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "{{ _.username_a }}",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+            insomnia.test("Returns a token", () => {
+              insomnia.expect(insomnia.response.json().token).to.be.a("string");
+            });
+            insomnia.environment.set("token_a", insomnia.response.json().token);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/register"
+        name: 1.2 POST register B
+        meta:
+          id: req_380d0f394b1d440ab75213e05f6fcd52
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "{{ _.username_b }}",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          preRequest: >-
+            const suffix = String(Math.floor(Math.random() *
+            100000)).padStart(5, "0");
+
+            insomnia.environment.set("username_b", "tester" + suffix);
+          afterResponse: >-
+            insomnia.test("201 Created", () => {
+              insomnia.expect(insomnia.response.code).to.eql(201);
+            });
+
+            insomnia.test("Returns the username", () => {
+              insomnia.expect(insomnia.response.json().username).to.eql(insomnia.environment.get("username_b"));
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: 1.4 POST login B
+        meta:
+          id: req_5fa31849d3c1495ca30a131a9dd0fc69
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 4
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "{{ _.username_b }}",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: |-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+            insomnia.test("Returns a token", () => {
+              insomnia.expect(insomnia.response.json().token).to.be.a("string");
+            });
+            insomnia.environment.set("token_b", insomnia.response.json().token);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 5 Bad input
+    meta:
+      id: fld_68b184d493b54fa38cbd34d9dc6001ce
+      created: 1795967232541
+      modified: 1795967714211
+      sortKey: 6
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/posts"
+        name: 5.5 POST post title too long
+        meta:
+          id: req_12f30720173c4406b1ea7a5162cb1f00
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "{{ _.long_title }}",
+              "content": "Hej"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          preRequest: insomnia.environment.set("long_title", "a".repeat(101));
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Your post title may contain a maximum of 100 characters");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts?username="
+        name: 5.8 GET posts empty username
+        meta:
+          id: req_39e5df7748b34138a06e2a4d8a628012
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 8
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Username cannot be empty");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts"
+        name: 5.6 POST post not JSON
+        meta:
+          id: req_55925786a094406097ed054137d08c4b
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 6
+        method: POST
+        body:
+          mimeType: application/json
+          text: hej
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Request body must be a valid JSON object");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/register"
+        name: 5.1 POST register short username
+        meta:
+          id: req_5b833379886146118f9c94c151f80edf
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "abc",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Your username must consist of at least 6 characters");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts"
+        name: 5.4 POST post empty title
+        meta:
+          id: req_873bde22e4e843bf97c2da19040b52d9
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 4
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "",
+              "content": "Hej"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Your post title cannot be empty");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/register"
+        name: 5.2 POST register weak password
+        meta:
+          id: req_b688e7533fa5482f914772b673aa416f
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "weakpass1",
+              "password": "password"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Your password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/auth/login"
+        name: 5.3 POST login empty fields
+        meta:
+          id: req_f77d5d60b6ea40e1ad56b042170d3472
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "username": "",
+              "password": ""
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Username is required");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}/comments"
+        name: 5.7 POST comment empty content
+        meta:
+          id: req_fec977fd98984190bfae0d79392cd787
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 7
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content": ""
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("400 Bad Request", () => {
+              insomnia.expect(insomnia.response.code).to.eql(400);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Your comment content cannot be empty");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 6 Not found
+    meta:
+      id: fld_a4e9cf850a824c12b7efd1d0209ff2c9
+      created: 1795967232541
+      modified: 1795967714547
+      sortKey: 7
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/posts/{{ _.unknown_id }}/comments"
+        name: 6.4 GET comments unknown post
+        meta:
+          id: req_30c78f8be3b44e84ba8a67da689c1d49
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 4
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.unknown_id }}/comments"
+        name: 6.5 POST comment unknown post
+        meta:
+          id: req_444a5eb2d89e47a6b91770082c466cff
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "content": "Hej"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.unknown_id }}"
+        name: 6.3 DELETE post unknown id
+        meta:
+          id: req_7c0776c30787468786ecf57e20fc7671
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.unknown_id }}"
+        name: 6.1 GET post unknown id
+        meta:
+          id: req_9a818ca219074218a9799feacb48d72a
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.unknown_id }}"
+        name: 6.2 PUT post unknown id
+        meta:
+          id: req_9dfb87fe7fe544ab831e942e7cc4de09
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Uppdaterad rubrik",
+              "content": "Detta är mitt uppdaterade inlägg."
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("404 Not Found", () => {
+              insomnia.expect(insomnia.response.code).to.eql(404);
+            });
+
+            insomnia.test("Error message", () => {
+              insomnia.expect(insomnia.response.json().error).to.eql("Post not found");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 2 Posts
+    meta:
+      id: fld_cbec96c166be48b580fb5b4c7b8d045d
+      created: 1795967232541
+      modified: 1795967712377
+      sortKey: 3
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 2.6 PUT post
+        meta:
+          id: req_5f070bbe85ac4251a90f296f3ed7f3a2
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 6
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Uppdaterad rubrik",
+              "content": "Detta är mitt uppdaterade inlägg."
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+
+            insomnia.test("Title is updated", () => {
+              insomnia.expect(insomnia.response.json().post.title).to.eql("Uppdaterad rubrik");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts?username={{ _.username_a }}"
+        name: 2.4 GET posts by username
+        meta:
+          id: req_764c677a2f4f4737bdc5da6c0ab407c5
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 4
+        method: GET
+        scripts:
+          afterResponse: |-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+            insomnia.test("Only that user's posts", () => {
+              const username = insomnia.environment.get("username_a");
+              insomnia.response.json().forEach((post) => {
+                insomnia.expect(post.username).to.eql(username);
+              });
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts"
+        name: 2.2 POST guest post
+        meta:
+          id: req_8e3841dff85940379618612eb3024967
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 2
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Ett gästinlägg",
+              "content": "Hej från en gäst!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        scripts:
+          afterResponse: >-
+            insomnia.test("201 Created", () => {
+              insomnia.expect(insomnia.response.code).to.eql(201);
+            });
+
+            insomnia.test("Is a guest post", () => {
+              insomnia.expect(insomnia.response.json().post.isGuest).to.eql(true);
+            });
+
+            insomnia.environment.set("guest_post_id",
+            insomnia.response.json().post.id);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts/{{ _.post_id }}"
+        name: 2.5 GET post by id
+        meta:
+          id: req_af46cbe3904543bfaadce18fc8832728
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 5
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+
+            insomnia.test("No internal fields", () => {
+              insomnia.expect(insomnia.response.json()).to.not.have.property("entity");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts"
+        name: 2.1 POST post
+        meta:
+          id: req_bf8f376549ef4c2dbb00b8d950bb2c43
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "title": "Mitt första inlägg",
+              "content": "Hej på er allihop!"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token_a }}"
+        scripts:
+          afterResponse: >-
+            insomnia.test("201 Created", () => {
+              insomnia.expect(insomnia.response.code).to.eql(201);
+            });
+
+            insomnia.test("Not a guest post", () => {
+              insomnia.expect(insomnia.response.json().post.isGuest).to.eql(false);
+            });
+
+            insomnia.environment.set("post_id",
+            insomnia.response.json().post.id);
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/posts"
+        name: 2.3 GET all posts
+        meta:
+          id: req_c8f2937806704a0aa21fccca62a54d5e
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 3
+        method: GET
+        scripts:
+          afterResponse: >-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+
+            insomnia.test("Newest first", () => {
+              const posts = insomnia.response.json();
+              insomnia.expect(posts[0].createdAt >= posts[1].createdAt).to.eql(true);
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 0 Health
+    meta:
+      id: fld_f9cc06da22fb4a64a2033324c7bb08d2
+      created: 1795967232541
+      modified: 1795967710345
+      sortKey: 1
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/health"
+        name: 0.1 GET health
+        meta:
+          id: req_1080dff086fc42c09129f794055787c7
+          created: 1795967232541
+          modified: 1795967232541
+          isPrivate: false
+          description: ""
+          sortKey: 1
+        method: GET
+        scripts:
+          afterResponse: |-
+            insomnia.test("200 OK", () => {
+              insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+            insomnia.test("Status is ok", () => {
+              insomnia.expect(insomnia.response.json().status).to.eql("ok");
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_fd7d6fa5dfe6bc7a0bf32a3795b27f983ac4253e
+    created: 1795967444345
+    modified: 1795967714748
+environments:
+  name: Base Environment
+  meta:
+    id: env_b41c6e1bd52b43959f57c167e6c4d717
+    created: 1795967232541
+    modified: 1795967947384
+    isPrivate: false
+  data:
+    base_url: https://gqp6ifi2k2.execute-api.eu-north-1.amazonaws.com
+    password: Password123!
+    unknown_id: 00000000-0000-0000-0000-000000000000
+    username_a: ""
+    username_b: ""
+    token_a: ""
+    token_b: ""
+    post_id: ""
+    guest_post_id: ""
+    long_title: ""
